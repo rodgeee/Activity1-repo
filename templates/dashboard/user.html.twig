@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block body %}
+<style>
+    .dashboard-wrapper { 
+        margin: 2em auto; 
+        max-width: 900px; 
+        width: 95%; 
+        font: 18px/1.5 sans-serif; 
+        padding: 2em;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .success-message {
+        padding: 2em;
+        border-radius: 8px;
+        margin: 1.5em 0;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .user-success {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        color: #333;
+        border: 2px solid #f5576c;
+    }
+    .user-success h2 {
+        margin: 0 0 0.5em 0;
+        font-size: 2em;
+        text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    }
+    .user-success p {
+        margin: 0.5em 0;
+        font-size: 1.2em;
+    }
+    .dashboard-content {
+        background: white;
+        padding: 2em;
+        border-radius: 8px;
+        margin-top: 1em;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .dashboard-content h3 {
+        color: #f5576c;
+        border-bottom: 2px solid #f5576c;
+        padding-bottom: 0.5em;
+    }
+    .info-box {
+        background: #fff5f7;
+        padding: 1em;
+        border-left: 4px solid #f5576c;
+        margin: 1em 0;
+        border-radius: 4px;
+    }
+</style>
+
+<div class="dashboard-wrapper">
+    <div class="success-message user-success">
+        <h2>✅ Successful Login!</h2>
+        <p><strong>Welcome, {{ username }}!</strong></p>
+        <p>You are logged in as <strong>Regular User</strong>. Limited access granted.</p>
+    </div>
+
+    <div class="dashboard-content">
+        <h3>User Dashboard</h3>
+        
+        <div class="info-box">
+            <strong>Role:</strong> Regular User (ROLE_USER)<br>
+            <strong>Permissions:</strong> Standard user access<br>
+            <strong>Status:</strong> Active
+        </div>
+
+        <div class="info-box">
+            <h4>Available Actions:</h4>
+            <ul>
+                <li>View your profile</li>
+                <li>Access your personal data</li>
+                <li>Update your account settings</li>
+                <li>View your activity history</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

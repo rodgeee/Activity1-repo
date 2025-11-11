@@ -1,20 +1,25 @@
 security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+            algorithm: auto
+
     providers:
         in_memory:
             memory:
                 users:
+                    admin:
+                        password: '$2y$13$mMH.cWhImS1xLXe5OR/O5OglKdzAfvD5SaO6zmi5m0wlCznm8g54e' # password = "password"
+                        roles: ['ROLE_ADMIN']
                     user:
-                        password: '$2y$13$QZJxQXPiPr3a89rbBeyNU.Sht3NFXH7aUn7DdD9c9x5wIrGue7U2S' # password = "password"
+                        password: '$2y$13$mMH.cWhImS1xLXe5OR/O5OglKdzAfvD5SaO6zmi5m0wlCznm8g54e' # password = "password"
                         roles: ['ROLE_USER']
-
 
     firewalls:
         main:
-            lazy: true
             provider: in_memory
-
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
+            stateless: true
+            http_basic:
+                realm: 'Secured Area'
 
             # https://symfony.com/doc/current/security/impersonating_user.html
             # switch_user: true
@@ -22,7 +27,7 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        - { path: ^/dashboard, roles: ROLE_USER }
+        - { path: ^/dashboard, roles: IS_AUTHENTICATED_FULLY }
         # - { path: ^/profile, roles: ROLE_USER }
 
 when@test:
